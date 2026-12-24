@@ -4,7 +4,7 @@ Tags: analytics, statistics, privacy, core web vitals, campaigns
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -74,6 +74,11 @@ An order only counts as an order and as revenue if it was signed: check that the
 
 == Changelog ==
 
+= 1.5.1 =
+* The suggested privacy policy text names more of what the tracking script measures on a page: forms left without sending them, the number of the last field used and of a field the browser objects to on submission (never their label or content), and where on the page the first contact option sits.
+* The suggested privacy policy text has a new paragraph on automated visits: how they are kept out of the statistics, and that no additional data is stored for this.
+* Settings → No Fluff: the note on the consent tool says what happens to the numbers if the tracking script is loaded through it.
+
 = 1.5.0 =
 * New setting "Let the No Fluff dashboard create drafts", off by default: the dashboard can create a draft of a text approved there, with its title, body, slug and, with Yoast SEO or Rank Math, the SEO title and description. Nothing is ever published, and a published, trashed or hand-edited post is never changed. The drafts are created in the name of the user who ticked the box.
 * Each request is signed by the dashboard (Ed25519) and checked on your server, with a five-minute window and a single-use nonce. The plugin sends nothing for it; the suggested privacy policy text is unchanged.
@@ -109,6 +114,9 @@ An order only counts as an order and as revenue if it was signed: check that the
 * First release.
 
 == Upgrade Notice ==
+
+= 1.5.1 =
+The suggested privacy policy text changed (forms, automated visits): check Settings → Privacy and update your privacy policy.
 
 = 1.5.0 =
 Optional, off by default: the No Fluff dashboard can create drafts of approved texts. Nothing changes on your site until you tick the box under Settings → No Fluff.
