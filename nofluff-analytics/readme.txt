@@ -2,9 +2,9 @@
 Contributors: nofluff
 Tags: analytics, statistics, privacy, core web vitals, campaigns
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,9 +26,9 @@ No Fluff Analytics adds the No Fluff tracking script to every page of your site.
 
 = External service =
 
-This plugin loads a script from, and sends usage data to, the No Fluff dashboard (by default https://app.nofluff.agency). Sent per pageview: page address, referring page, browser language, screen width, and loading-time measurements; for goals, the event name, the form plugin and form ID, or the order number, order total and currency, plus, if an order secret is set, a signature of those three values computed on your server (the secret itself is never sent). The tracking script stores nothing in the browser and reads nothing stored there. The IP address and browser identifier are used to form a pseudonymous value that changes daily; only the device type, the browser and operating system family and the country are stored, not the IP address. Requests to the dashboard pass through Cloudflare (Cloudflare, Inc., USA), which No Fluff uses as a proxy in front of it: https://www.cloudflare.com/privacypolicy/
+This plugin loads a script from, and sends usage data to, the No Fluff dashboard (by default https://app.nofluff.agency). Sent per pageview: page address, referring page, browser language, screen width, and loading-time measurements; for goals, the event name, the form plugin and form ID, or the order number, order total and currency, plus, if an order secret is set, a signature of those three values computed on your server (the secret itself is never sent). While a page is open, the script also sends active time and scroll depth, where on the page the first contact option sits, the kind of contact link tapped (never its target) or a tap on a link to a form on the same page, with the section the link sits in, and when a form is started, sent, left without sending or refused by the browser, with numbers for the form and its fields only, never labels or entries. The tracking script stores nothing in the browser and reads nothing stored there. The IP address and browser identifier are used to form a pseudonymous value that changes daily; only the device type, the browser and operating system family and the country are stored, not the IP address. Requests to the dashboard pass through Cloudflare (Cloudflare, Inc., USA), which No Fluff uses as a proxy in front of it: https://www.cloudflare.com/privacypolicy/
 
-The plugin does not load the optional identity snippet (nf-id.js, from the same address). If you place it in your consent tool, it stores one random identifier in the visitor's browser (local storage key nf_id, first party, no expiry; the value is renewed after 400 days) once the visitor agrees, hands it to the tracking script on the same page, and sends nothing itself. Every hit of the tracking script except speed measurements carries a random key for the page it came from, kept in the page's memory only and never stored. The tracking script adds the identifier to the page's pageview, if that has not been sent yet, and to later goal events on that page; if a hit of the page already went out without it, it sends the identifier once for that page, with the page address and its campaign parameters. The identifier is linked to that page, including the campaign link that brought the visitor there, and to the pages after it, never to pages opened earlier in the visit, and never through the IP address or browser identifier. From the next page after a withdrawal, the identifier is no longer read or sent, and nothing more is linked to it. Data about individual visits is deleted 14 months after the end of the month in which it was collected.
+The plugin does not load the optional identity snippet (nf-id.js, from the same address). If you place it in your consent tool, it stores one random identifier in the visitor's browser (local storage key nf_id, first party, no expiry; the value is renewed after 400 days) once the visitor agrees, hands it to the tracking script on the same page, and sends nothing itself. Page views and events carry a random key for the page they came from. The browser keeps it in the page's memory only; No Fluff stores it only with goals, orders and, after consent, the identifier sent from that page. The tracking script adds the identifier to the page's pageview, if that has not been sent yet, and to later goal events on that page; if a hit of the page already went out without it, it sends the identifier once for that page, with the page address and its campaign parameters. The identifier is linked to that page, including the campaign link that brought the visitor there, and to the pages after it, never to pages opened earlier in the visit, and never through the IP address or browser identifier. From the next page after a withdrawal, the identifier is no longer read or sent, and nothing more is linked to it. Data about individual visits is deleted 14 months after the end of the month in which it was collected.
 
 Service: https://nofluff.agency
 
@@ -52,7 +52,7 @@ Campaigns need nothing extra within one visit: add utm_source, utm_medium and ut
 
 = Does the plugin handle consent? =
 
-No. It never loads the identity snippet itself, because it cannot know whether a visitor agreed; that is your consent tool's job. The tracking script the plugin adds must stay outside the consent tool: if the consent tool blocks it, visits before consent are not counted and your numbers drop.
+No. It never loads the identity snippet itself, because it cannot know whether a visitor agreed; that is your consent tool's job. The tracking script this plugin adds is not loaded through the consent tool. If it sits there, everyone who does not agree is missing from the numbers.
 
 = How do form submissions become goals? =
 
@@ -73,6 +73,12 @@ First check that it was sent at all. Orders placed while logged in as an adminis
 An order only counts as an order and as revenue if it was signed: check that the order secret here matches the one in the dashboard. Orders in a currency other than the site's own are counted as orders but not added to the revenue, and single orders above 10,000 are not counted. The same order number counts once, so use one site ID per shop, and keep in mind that changing the order numbering later can reuse numbers that were already counted. Revenue is the order total at checkout, including orders still awaiting payment such as bank transfers; refunds and later cancellations are not subtracted.
 
 == Changelog ==
+
+= 1.5.1 =
+* The suggested privacy policy text names more of what the tracking script sends from a page: forms left without sending them, the number of the last field used and of a field the browser objects to on submission (never their label or content), where on the page the first contact option sits, which section of the page a tapped contact link sits in, taps on a link to a form on the same page, and the random key of each page view.
+* The suggested privacy policy text has a new paragraph on automated visits: how they are kept out of the statistics, and that no additional data is stored for this.
+* Settings → No Fluff and this readme say what happens to the numbers if the tracking script is loaded through the consent tool.
+* This readme also says what the tracking script sends while a page is open, and what the random key of a page is stored with.
 
 = 1.5.0 =
 * New setting "Let the No Fluff dashboard create drafts", off by default: the dashboard can create a draft of a text approved there, with its title, body, slug and, with Yoast SEO or Rank Math, the SEO title and description. Nothing is ever published, and a published, trashed or hand-edited post is never changed. The drafts are created in the name of the user who ticked the box.
@@ -109,6 +115,9 @@ An order only counts as an order and as revenue if it was signed: check that the
 * First release.
 
 == Upgrade Notice ==
+
+= 1.5.1 =
+The suggested privacy policy text changed (forms, contact links, the random key of each page view, automated visits): check Settings → Privacy and update your privacy policy.
 
 = 1.5.0 =
 Optional, off by default: the No Fluff dashboard can create drafts of approved texts. Nothing changes on your site until you tick the box under Settings → No Fluff.
